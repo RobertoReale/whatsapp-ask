@@ -1,3 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whatsapp-ask"
+version = "0.1.0"
+description = "Ask Claude about your exported WhatsApp chats locally, with verifiable [#ID] message citations."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit",
+    "anthropic",
+    "python-dotenv",
+]
+
+[project.scripts]
+whatsapp-ask = "wa.cli:launch_app"
+whatsapp-ask-cli = "wa.cli:main"
+
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.setuptools.packages.find]
+include = ["wa*"]
+
+[tool.setuptools.package-data]
+wa = ["system_prompt.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

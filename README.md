@@ -1,5 +1,10 @@
 # WhatsApp Ask
 
+[![No API Key Needed (Claude Pro/Max)](https://img.shields.io/badge/Claude_Pro%2FMax-No_API_Key_Needed-blueviolet)](https://claude.com/claude-code)
+[![100% Local SQLite](https://img.shields.io/badge/Storage-100%25_Local_SQLite-blue)](#where-your-data-lives)
+[![Zero-Dependency Parser](https://img.shields.io/badge/Core-Zero--Dependency_Python-green)](#use-it-inside-claude-code--cursor--antigravity-skill)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Ask Claude questions about your own WhatsApp chats. You export a chat from your phone, import it here, choose chats and dates, and ask. Every answer cites the original messages, and you can open each one with the messages around it. You can save the messages it finds as CSV (Excel), TXT or Markdown, or search the chats for an exact word without Claude.
 
 It runs on your computer and can use Claude in two ways, which you pick in the sidebar:
@@ -8,6 +13,8 @@ It runs on your computer and can use Claude in two ways, which you pick in the s
 - **Claude API (paid)**, optional: your own Anthropic API key. Every question costs a little money, and the app shows the cost before and after each question. See [the paid API](#optional-the-paid-claude-api).
 
 The app also explains these choices on its main page, under **How to use it: what you can do, engine and model**.
+
+![WhatsApp Ask demo showing cited answers and expanded message context](docs/screenshot.png)
 
 ## 1. Export a chat from your phone
 
@@ -44,6 +51,14 @@ python3 -m venv .venv
 ```
 
 (On Debian and Ubuntu, if `venv` is missing, install it first: `sudo apt install python3-venv`.)
+
+Or run/install with one command using **`uvx`** or **`pipx`**:
+
+```bash
+uvx --from git+https://github.com/RobertoReale/whatsapp-ask whatsapp-ask
+# or from a local clone:
+pipx install . && whatsapp-ask
+```
 
 ## 3. Use it
 
@@ -139,6 +154,26 @@ WhatsApp Ask is for your own personal use on your own computer. Messages are sen
 | … not scoped to a workspace … | Create a new key inside a workspace (for example "Default") and paste it in `.env`. |
 | … credit balance is too low | Add credit in **Billing** on platform.claude.com. |
 | The API rate limit is reached | Wait a minute, or select fewer chats or a shorter date range. |
+
+## Use it inside Claude Code / Cursor / Antigravity (Skill)
+
+The core engine (`wa/parser.py`, `wa/store.py`, `wa/context.py`, `wa/search.py`, `wa/export.py`, `wa/cli.py`) uses **only the Python standard library** — zero external dependencies.
+
+You can query your chats directly from the terminal or give your AI coding agent the ready-to-use Skill in [`skill/whatsapp-ask/SKILL.md`](skill/whatsapp-ask/SKILL.md):
+
+```bash
+python -m wa.cli import path/to/chat.txt
+python -m wa.cli list
+python -m wa.cli search --chats 1 --words "rent,contract" --budget 100000
+python -m wa.cli context 11
+python -m wa.cli export --ids 11,12 --format csv -o results.csv
+```
+
+To build a standalone, dependency-free Skill archive (`dist/whatsapp-ask-skill.zip`) for Claude Code, Antigravity, or Agensi.io:
+
+```bash
+python scripts/build_skill_zip.py
+```
 
 ## For developers
 
