@@ -17,3 +17,7 @@ __pycache__/
 
 # old drafts
 _archive/
+
+# Private planning notes
+docs/LAUNCH-COPY.md
+docs/PLAN-GROWTH.md
